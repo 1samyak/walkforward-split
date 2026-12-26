@@ -2,11 +2,17 @@
 
 A conventional time-series split gives you distinct train and test row numbers. That doesn't prove the training labels were available when the test period began. This splitter checks decision times, label release times and feature availability as well as row ranges, producing an offline timeline and JSON findings.
 
+![Three fold timelines from the bundled synthetic report, showing six purged training row-instances.](example-preview.svg)
+
+[View the example report source](example_audit.html) — download and open locally to interact with or view the complete report.
+
 ## Try a split with real timing metadata
 
 Python 3.10+; no dependencies.
 
 ```sh
+git clone https://github.com/1samyak/walkforward-split.git
+cd walkforward-split
 python walkforward.py --csv example_observations.csv --train 4 --test 2 --gap 1 --html audit.html
 python -m unittest -v
 ```
